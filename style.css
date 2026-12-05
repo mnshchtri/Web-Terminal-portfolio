@@ -1277,6 +1277,11 @@ td .ie-meter { width: 60px; flex: none; }
 .cv-bar-gap { flex: 1; }
 .cv-primary { border-color: var(--accent) !important; background: var(--accent) !important; color: var(--black) !important; }
 
+/* EN / 日本語 switch: two joined buttons, the active language filled in. */
+.cv-lang { display: inline-flex; margin-right: 6px; }
+.cv-lang .btn + .btn { margin-left: -1px; }
+.cv-lang .btn[aria-pressed="true"] { border-color: var(--accent); background: var(--accent); color: var(--black); }
+
 .cv-scroll {
     flex: 1;
     min-height: 0;
@@ -1315,11 +1320,16 @@ td .ie-meter { width: 60px; flex: none; }
 .cv-skills dd { margin: 0; }
 .cv-two { display: grid; grid-template-columns: 1fr 1fr; gap: 0 28px; }
 
+/* The Japanese résumé: a Japanese UI font, no tracking on the headings, room for longer skill labels. */
+.cv:lang(ja) { font-family: 'Hiragino Sans', 'Hiragino Kaku Gothic ProN', 'Noto Sans JP', 'Yu Gothic', Meiryo, Inter, ui-sans-serif, sans-serif; line-height: 1.65; }
+.cv:lang(ja) h2 { letter-spacing: 0.04em; font-size: 13px; }
+.cv:lang(ja) .cv-skills { grid-template-columns: 190px 1fr; }
+
 @media (max-width: 700px) {
     .cv { padding: 20px 18px; }
     .cv-scroll { padding: 0; }
     .cv-row { flex-direction: column; gap: 0; }
-    .cv-two, .cv-skills { grid-template-columns: 1fr; }
+    .cv-two, .cv-skills, .cv:lang(ja) .cv-skills { grid-template-columns: 1fr; }
     .cv-skills dt { margin-top: 4px; }
 }
 

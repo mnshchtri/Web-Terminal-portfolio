@@ -12,7 +12,7 @@ function wantsIntro() {
     if (/^#intro$/i.test(location.hash)) return true;
     if (localStorage.getItem('nsh_intro_seen')) return false;
     // Résumé links came for the CV; reduced motion and data saver mean "don't push a film at me".
-    if (/^#(resume|cv)$/i.test(location.hash)) return false;
+    if (/^#(resume|cv)(-ja)?$/i.test(location.hash)) return false;
     if (matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
     if (navigator.connection?.saveData) return false;
     return true;

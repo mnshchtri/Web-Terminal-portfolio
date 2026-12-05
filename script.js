@@ -1679,7 +1679,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     // First visit: the trailer (intro.js) plays before the boot.
     if (wantsIntro()) await playIntro();
     // Résumé links (#resume) skip the boot animation: recruiters shouldn't have to wait.
-    if (!sessionStorage.getItem('nsh_booted') && !/^#(resume|cv)$/i.test(location.hash)) {
+    if (!sessionStorage.getItem('nsh_booted') && !/^#(resume|cv)(-ja)?$/i.test(location.hash)) {
         await boot();
         sessionStorage.setItem('nsh_booted', '1');
     }

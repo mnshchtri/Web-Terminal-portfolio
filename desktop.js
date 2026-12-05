@@ -942,7 +942,7 @@ function startDesktop() {
     greet();
     resetIdle();
     // Visitors arriving on a résumé link came for the CV, not the tour.
-    if (!sessionStorage.getItem('nsh_welcomed') && !/^#(resume|cv)$/i.test(location.hash)) {
+    if (!sessionStorage.getItem('nsh_welcomed') && !/^#(resume|cv)(-ja)?$/i.test(location.hash)) {
         sessionStorage.setItem('nsh_welcomed', '1');
         setTimeout(() => notify('Welcome to NeoxOS', 'Looking for my CV? Click “Hire me” in the top bar. Otherwise: Alt+Enter opens a terminal, Alt+Space the launcher, and typing trailer plays a one-minute tour.', 9000), 600);
     }
