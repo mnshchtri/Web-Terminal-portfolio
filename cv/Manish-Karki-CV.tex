@@ -1,17 +1,24 @@
-% Manish Karki: CV. Build with `tectonic cv/Manish-Karki-CV.tex`; the PDF it writes next to this
-% file is what the site's "Download PDF" button serves, so commit both.
+% Manish Karki: CV (English). Plain LaTeX: build with `pdflatex Manish-Karki-CV.tex` from cv/
+% (or upload to Overleaf with the pdfLaTeX compiler). The PDF it writes next to this file is what
+% the site's "Download PDF" button serves, so commit both. The Japanese version is
+% Manish-Karki-CV-ja.tex (LuaLaTeX).
 %
 % Kept ATS-friendly on purpose: one column, no tables, icons or graphics, standard section
-% names, real text for every link, no hyphenation (so keywords survive parsing). The phone
-% number is deliberately left out of this public copy.
+% names, real text for every link, no hyphenation (so keywords survive parsing), and Unicode
+% glyph mapping so copied/parsed text comes out clean. The phone number is deliberately left
+% out of this public copy.
 % The wording matches RESUME in resume.js; change both together.
 
-\documentclass[10pt]{article}
+\documentclass[10pt,a4paper]{article}
+\pdfgentounicode=1
+\input{glyphtounicode}
 \linespread{0.96}
 
 \usepackage[a4paper, margin=1.5cm, top=1cm, bottom=0.9cm]{geometry}
-\usepackage{fontspec}
-\setmainfont{texgyreheros}[Extension=.otf, Ligatures=NoCommon, UprightFont=*-regular, BoldFont=*-bold, ItalicFont=*-italic, BoldItalicFont=*-bolditalic]
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage[scaled=0.97]{helvet}
+\renewcommand{\familydefault}{\sfdefault}
 \usepackage[dvipsnames]{xcolor}
 \usepackage{enumitem}
 \usepackage{titlesec}

@@ -1,0 +1,127 @@
+% マニシュ・カルキ 職務経歴書（日本語版）
+% Manish Karki: CV (Japanese, shokumu-keirekisho style). Plain LaTeX: build with
+% `lualatex Manish-Karki-CV-ja.tex` from cv/ (or upload to Overleaf with the LuaLaTeX compiler).
+% Uses luatexja with the HaranoAji fonts, which ship with TeX Live and Overleaf.
+%
+% Same content as Manish-Karki-CV.tex (the English version) and RESUME in resume.js; change them
+% together. Like the English copy: one column, no tables or graphics, real text for every link,
+% and no phone number in this public copy.
+
+\documentclass[a4paper,10pt]{ltjsarticle}
+
+\usepackage[a4paper, margin=1.5cm, top=1cm, bottom=0.9cm]{geometry}
+\usepackage[haranoaji]{luatexja-preset}
+% Body in HaranoAji Gothic Regular with a true Bold, so bold labels stand out.
+\setmainjfont{HaranoAjiGothic-Regular.otf}[BoldFont=HaranoAjiGothic-Bold.otf]
+\setsansjfont{HaranoAjiGothic-Regular.otf}[BoldFont=HaranoAjiGothic-Bold.otf]
+\renewcommand{\familydefault}{\sfdefault}
+\usepackage[dvipsnames]{xcolor}
+\usepackage{enumitem}
+\usepackage{titlesec}
+\usepackage[hidelinks]{hyperref}
+
+\hypersetup{
+    pdftitle={マニシュ・カルキ 職務経歴書 - DevSecOps エンジニア},
+    pdfauthor={Manish Karki},
+    pdfsubject={職務経歴書},
+    pdfkeywords={DevSecOps, Kubernetes, CI/CD, Jenkins, Docker, HAProxy, Nginx, PostgreSQL, ゼロトラスト, ペネトレーションテスト, Go, Python, Bash, Wazuh, SIEM},
+}
+
+\definecolor{accent}{HTML}{1F4E8C}
+\pagestyle{empty}
+\setlength{\parindent}{0pt}
+\setlength{\parskip}{0pt}
+\raggedright
+\ltjsetparameter{jacharrange={-2}} % keep Latin-1 symbols (e.g. ×, –) in the Latin font
+
+\titleformat{\section}{\large\bfseries\color{accent}}{}{0pt}{}[\vspace{1pt}\titlerule]
+\titlespacing*{\section}{0pt}{6pt}{2pt}
+
+\setlist[itemize]{leftmargin=1.1em, topsep=0.5pt, itemsep=0pt, parsep=0pt, label=\textbullet}
+
+% \job{会社名}{役職}{期間}{所在地}
+\newcommand{\job}[4]{%
+    \textbf{#1}　#2 {\color{darkgray}｜#4｜\mbox{#3}}\par}
+% \project{名称}{技術スタック}{リンクまたは備考}
+\newcommand{\project}[3]{%
+    \textbf{#1} {\color{darkgray}｜#2｜#3}\par}
+
+\begin{document}
+
+{\raggedleft\small 2026年12月5日現在\par}
+{\LARGE\bfseries 職務経歴書}\par
+\vspace{4pt}
+{\Large\bfseries マニシュ・カルキ}\quad{\large Manish Karki}\par
+\vspace{2pt}
+{\large DevSecOps エンジニア}\par
+\vspace{3pt}
+{\small 所在地：ネパール・カトマンズ（リモート勤務可）｜\href{mailto:mnshchtri@gmail.com}{mnshchtri@gmail.com}｜\href{https://www.linkedin.com/in/manish-karki-959107171/}{linkedin.com/in/manish-karki-959107171}\\
+\href{https://github.com/mnshchtri}{github.com/mnshchtri}｜\href{https://manishkarki7.com.np}{manishkarki7.com.np}｜\href{https://omarchy.manishkarki7.com.np}{omarchy.manishkarki7.com.np}}\par
+
+\section{職務要約}
+ベアメタル環境で稼働する金融（フィンテック）グレードの本番インフラの運用とセキュリティ強化を担うDevSecOpsエンジニアです。セルフホストのKubernetes、JenkinsによるCI/CD、HAProxy・Nginxによる負荷分散、PostgreSQL、ゼロトラストによるアクセス制御を担当しています。ペネトレーションテスト、脆弱性診断、レッドチーム演習といったオフェンシブセキュリティの経験を出発点としており、「攻撃者ならどう突くか」という視点でシステムを設計・構築します。Go、Python、Bashによる自動化を得意とし、オープンソースのオブザーバビリティ基盤「InfraEye」の開発者でもあります。
+
+\section{活かせる経験・知識・技術}
+\textbf{DevOps・プラットフォーム：}Kubernetes（ベアメタル）、Docker、BuildKit、Helm、Jenkins、GitHub Actions、CI/CD、HAProxy、Nginx、Infrastructure as Code、Linuxサーバー管理\\
+\textbf{セキュリティ：}ペネトレーションテスト、脆弱性診断、ゼロトラスト、IAM、OWASP Top 10、MITRE ATT\&CK、CVE分析、Wazuh（SIEM）、Nessus、Burp Suite、Nmap、Metasploit、Wireshark\\
+\textbf{クラウド・データベース：}AWS（セキュリティ、アーキテクチャ設計、運用）、PostgreSQL、Redis、SQLite\\
+\textbf{言語：}Go、Python、Bash、TypeScript、React、SQL、Java、C++\\
+\textbf{ネットワーク：}TCP/IP、DNS、VPN、OSPF、ファイアウォール（nftables）、パケット解析
+
+\section{職務経歴}
+\job{Citytech}{DevSecOps エンジニア}{2026年5月～現在}{ネパール・カトマンズ}
+\begin{itemize}
+    \item 銀行・フィンテック向け本番システムのベアメタルインフラを運用・堅牢化。マネージドクラウドサービスを使わず、プロビジョニングから堅牢化、ライフサイクル管理までを一貫して担当。
+    \item セルフホストのKubernetes上でマイクロサービスをデプロイ・運用。ビルド・テスト・リリースを担うJenkins CI/CDパイプラインを構築・保守。
+    \item HAProxyとNginxの背後にヘルスチェック通過後に切り替えるローリングデプロイ方式を設計し、銀行の稼働中サービスで繰り返し発生していたデプロイ時のダウンタイムを解消。ほぼゼロダウンタイムでのリリースを実現。
+    \item マイクロサービスを支えるPostgreSQLを管理し、すべてのデプロイサイクルを通じてデータの可用性を維持。
+    \item 最小権限アクセス、ネットワークセグメンテーション、サービス単位の認証によるゼロトラスト制御を導入。
+\end{itemize}
+
+\vspace{2pt}
+\job{InRED Labs}{オフェンシブセキュリティ インターン}{2025年7月～2025年10月}{ネパール・カトマンズ}
+\begin{itemize}
+    \item 社内Webアプリケーションおよびネットワークインフラに対し、偵察・列挙から攻撃、侵入後の活動まで一連の脆弱性診断・ペネトレーションテストを実施（Nmap、Burp Suite、Metasploit）。
+    \item 検出した脆弱性をCVE番号と対策案を添えて報告。偵察とレポート作成をPythonとBashで自動化。
+    \item ブルーチームと連携し、MITRE ATT\&CKに沿った実践的な攻撃シミュレーション（権限昇格テストを含む）を実施。
+\end{itemize}
+
+\vspace{2pt}
+\job{Uni Express}{ITサポート 兼 SOPレビュアー}{2023年2月～2024年12月}{ネパール・カトマンズ}
+\begin{itemize}
+    \item ITインフラとエンドポイント保護を管理。留学志望者の志望動機書（Statement of Purpose）を100件以上添削。
+\end{itemize}
+
+\vspace{2pt}
+\job{Yes International Education}{ITテクニシャン 兼 SOPレビュアー}{2018年11月～2021年2月}{ネパール・カトマンズ}
+\begin{itemize}
+    \item システムおよびネットワークインフラの保守、セキュリティ対策の実施、バックアップとリカバリーの運用を担当。
+\end{itemize}
+
+\section{開発実績・プロジェクト}
+\project{InfraEye}{Go、React、TypeScript、PostgreSQL、Redis、Wails}{\href{https://github.com/mnshchtri/infra-eye}{github.com/mnshchtri/infra-eye}}
+\begin{itemize}
+    \item エージェントレスのインフラ監視（オブザーバビリティ）基盤（開発者・メンテナー）。ベアメタルとKubernetesを横断してリアルタイムにテレメトリを収集し、アラートルールをSSH経由の自動復旧処理に変換するセルフヒーリング機能を搭載。
+    \item Kubernetes診断、LLM／MCPを活用したAIによるログ解析、OIDCシングルサインオン（Keycloak、Auth0、Okta、Azure AD）に対応。macOS／Linux向けネイティブデスクトップアプリをHomebrewで配布。
+\end{itemize}
+\project{DeployForge}{Kubernetes、BuildKit}{非公開}
+\begin{itemize}
+    \item セルフホスト型デプロイ基盤。コミットごとにBuildKitでビルドし、稼働中のバージョンと並行して展開、正常性を確認してからトラフィックを切り替え。プレビュー環境、ワンクリックでのロールバック、シークレットの暗号化、カスタムドメインに対応。
+\end{itemize}
+\vspace{1pt}
+\textbf{TrimurtiSec} {\color{darkgray}｜Python}：偵察・攻撃・永続化の各モジュールを備え、CVEに紐づくレポートを出力するペネトレーションテスト用フレームワーク。\par
+\textbf{secaudit} {\color{darkgray}｜Bash}：Arch Linux向けの読み取り専用セキュリティ監査ツール。マシンをスコア化し、安全な改善策を提示。\par
+\textbf{Wazuh SIEM}：エージェントの導入とログの一元管理を構築し、複数ホストにまたがるアラート・相関ルールを作成・検証。\par
+
+\section{学歴}
+\textbf{BSc (Hons) Computer Networking and IT Security}（コンピューターネットワーク・ITセキュリティ学士）\\
+\hspace*{1em}Islington College（London Metropolitan University）　卒業\par
+\textbf{B.E. Electronics and Communication Engineering}（電子通信工学）\\
+\hspace*{1em}Sagarmatha Engineering College（IOE）　中退\par
+
+\section{資格・認定}
+AWS Academy：Cloud Security Foundations、Cloud Architecting、Cloud Operations、Cloud Foundations\\
+TCM Security：Practical Ethical Hacking｜TryHackMe：SDLC Security、Docker Security、Pre-Security\\
+TryHackMe・Hack The Boxのラボを30以上修了。CTFに継続的に参加（Web、権限昇格、スクリプティング）
+
+\end{document}
