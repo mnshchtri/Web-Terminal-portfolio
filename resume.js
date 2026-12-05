@@ -2,7 +2,8 @@
 
 // The résumé: a plain, printable CV for people in a hurry. It opens from the "Hire me" button on the
 // bar, the launcher, `resume` in a terminal, or straight away from a link ending in #resume.
-// The text matches the LaTeX CV in cv/Manish-Karki-CV.tex, whose compiled PDF is what "Download PDF"
+// The text matches the LaTeX CVs in cv/ (Manish-Karki-CV.tex, and its Japanese translation
+// Manish-Karki-CV-ja.tex behind "日本語 PDF"); the English PDF is what "Download PDF"
 // hands out; change both together. The phone number is deliberately left out.
 
 const RESUME = {
@@ -92,13 +93,14 @@ function resumeHtml() {
     </article>`;
 }
 
-// "Download PDF" hands out the LaTeX-built, ATS-friendly PDF rather than a print of this page.
-const RESUME_PDF = 'cv/Manish-Karki-CV.pdf';
+// "Download PDF" hands out the LaTeX-built, ATS-friendly PDF rather than a print of this page;
+// "日本語 PDF" hands out the Japanese 職務経歴書 built from cv/Manish-Karki-CV-ja.tex.
+const RESUME_PDF = { en: 'cv/Manish-Karki-CV.pdf', ja: 'cv/Manish-Karki-CV-ja.pdf' };
 
-function downloadResume() {
+function downloadResume(lang = 'en') {
     const a = document.createElement('a');
-    a.href = RESUME_PDF;
-    a.download = 'Manish-Karki-CV.pdf';
+    a.href = RESUME_PDF[lang];
+    a.download = RESUME_PDF[lang].split('/').pop();
     document.body.appendChild(a);
     a.click();
     a.remove();
@@ -133,6 +135,7 @@ function resumeApp() {
             el.tabIndex = 0;
             el.innerHTML = `<div class="cv-bar">
                 <button class="btn cv-primary" data-act="pdf">Download PDF</button>
+                <button class="btn" data-act="pdf-ja" lang="ja" title="Japanese CV (職務経歴書)">日本語 PDF</button>
                 <button class="btn" data-act="mail">Email me</button>
                 <button class="btn" data-act="copy">Copy email</button>
                 <span class="cv-bar-gap"></span>
@@ -144,6 +147,7 @@ function resumeApp() {
                 if (open) return void window.open(open.dataset.open, '_blank', 'noopener');
                 const act = e.target.closest('[data-act]')?.dataset.act;
                 if (act === 'pdf') downloadResume();
+                if (act === 'pdf-ja') downloadResume('ja');
                 if (act === 'mail') location.href = `mailto:${RESUME.email}?subject=${encodeURIComponent('Hello from your portfolio')}`;
                 if (act === 'copy') {
                     try {
@@ -193,12 +197,13 @@ LAUNCH.splice(1, 0, { name: 'Résumé / CV', hint: 'Hire me', action: () => open
 
 function cmdResume({ args }) {
     if (args.includes('--print') || args.includes('-p')) return void printResume();
+    if (args.includes('--pdf-ja') || args.includes('--ja')) return void downloadResume('ja');
     if (args.includes('--pdf')) return void downloadResume();
     openResume({ fromCommand: true });
 }
 
 Object.assign(COMMANDS, {
-    resume: { group: 'Desktop', usage: 'resume [--pdf|--print]', desc: 'open my résumé (or download the PDF, or print it)', run: cmdResume },
+    resume: { group: 'Desktop', usage: 'resume [--pdf|--pdf-ja|--print]', desc: 'open my résumé (or download the PDF, in English or Japanese, or print it)', run: cmdResume },
     cv: { group: 'Hidden', usage: 'cv', desc: 'open my résumé', run: cmdResume },
     hire: { group: 'Hidden', usage: 'hire', desc: 'open my résumé', run: cmdResume },
 });
